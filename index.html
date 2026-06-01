@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRAND SMASH • Professional Piano Demolition</title>
+  <meta name="description" content="America's most trusted piano demolition specialists since 1987. We don't tune pianos. We end them. Insured. Discreet. Spectacular.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;family=Cinzel:wght@600&amp;display=swap');
+    
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --accent: #9f1239;
+      --accent-light: #e11d48;
+      --gold: #b45309;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+    }
+
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    
+    .logo-serif {
+      font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-link {
+      position: relative;
+      color: #d1d5db;
+      transition: color 0.2s ease;
+    }
+    
+    .nav-link:hover {
+      color: #f5f5f5;
+    }
+    
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover:after {
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      line-height: 1.1;
+    }
+
+    .luxury-card {
+      background: var(--card);
+      border: 1px solid #222;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .luxury-card:hover {
+      border-color: #333;
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    .smash-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .accent-red {
+      color: var(--accent-light);
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .piano-key {
+      transition: all 0.1s ease;
+      position: relative;
+      user-select: none;
+      cursor: pointer;
+    }
+    
+    .piano-key.white {
+      background: #f8f1e3;
+      border: 1px solid #d4d4d8;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    }
+    
+    .piano-key.black {
+      background: #18181b;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+      z-index: 10;
+    }
+
+    .piano-key.smashed {
+      background: #3f2a1f !important;
+      border-color: #4a3728;
+      transform: rotate(1deg) scale(0.96);
+      pointer-events: none;
+    }
+    
+    .piano-key.smashed.white::after,
+    .piano-key.smashed.black::after {
+      content: '💥';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+      opacity: 0.7;
+    }
+
+    .splinter {
+      position: absolute;
+      width: 3px;
+      height: 18px;
+      background: #78350f;
+      pointer-events: none;
+      animation: splinter-fly 0.6s ease-out forwards;
+    }
+
+    @keyframes splinter-fly {
+      to {
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .destruction-certificate {
+      background: #f8f1e3;
+      color: #1f2937;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    }
+
+    .nav-active {
+      color: #f5f5f5;
+      position: relative;
+    }
+    
+    .nav-active:after {
+      width: 100% !important;
+    }
+
+    .package-tier {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .package-tier.popular {
+      border-color: var(--accent);
+      position: relative;
+    }
+    
+    .package-tier.popular::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      font-size: 0.65rem;
+      padding: 2px 14px;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .faq-question {
+      cursor: pointer;
+    }
+
+    .modal {
+      animation: modalPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.95) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .smash-particle {
+      position: absolute;
+      font-size: 0.75rem;
+      pointer-events: none;
+      animation: particle-burst 0.7s ease-out forwards;
+    }
+
+    .gallery-img {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.03);
+    }
+
+    .stat {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5]">
+  <!-- NAVBAR -->
+  <nav class="bg-[#0a0a0a]/95 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center gap-x-3">
+          <div class="w-10 h-10 rounded bg-[#9f1239] flex items-center justify-center">
+            <i class="fa-solid fa-hammer text-white text-2xl"></i>
+          </div>
+          <div>
+            <div class="logo-serif text-2xl tracking-[3px] font-semibold">GRAND SMASH</div>
+            <div class="text-[10px] text-[#a3a3a3] -mt-1 tracking-[1.5px]">EST 1987</div>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-x-9 text-sm">
+          <a href="#services" class="nav-link text-sm font-medium">Services</a>
+          <a href="#process" class="nav-link text-sm font-medium">The Process</a>
+          <a href="#gallery" class="nav-link text-sm font-medium">Gallery</a>
+          <a href="#pricing" class="nav-link text-sm font-medium">Pricing</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-x-3">
+          <button onclick="showQuoteCalculator()"
+                  class="px-5 py-2.5 text-sm font-medium rounded-lg border border-white/20 hover:bg-white/5 transition-colors flex items-center gap-x-2">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Get Instant Quote</span>
+          </button>
+          <button onclick="showBookingModal()"
+                  class="px-6 py-2.5 bg-[#9f1239] hover:bg-[#e11d48] transition-all text-sm font-semibold rounded-lg flex items-center gap-x-2">
+            <i class="fa-solid fa-gavel"></i>
+            <span>Book a Smash</span>
+          </button>
+        </div>
+
+        <!-- Mobile -->
+        <div class="md:hidden flex items-center gap-x-2">
+          <button onclick="showQuoteCalculator()" 
+                  class="w-9 h-9 flex items-center justify-center text-[#a3a3a3] hover:text-white">
+            <i class="fa-solid fa-calculator"></i>
+          </button>
+          <button onclick="showBookingModal()" 
+                  class="px-4 py-1.5 bg-[#9f1239] text-sm font-semibold rounded-lg">
+            Book
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative pt-16 pb-20 px-6 overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-x-2 bg-white/5 border border-white/10 rounded-full px-4 py-1 mb-6">
+        <div class="w-2 h-2 bg-[#9f1239] rounded-full animate-pulse"></div>
+        <span class="text-xs tracking-[2px] font-medium text-[#d1d5db]">SERVING THE CONTINENTAL UNITED STATES • INSURED &amp; BONDED</span>
+      </div>
+      
+      <h1 class="heading-serif text-6xl md:text-7xl tracking-tighter leading-none mb-5">
+        We don't tune<br>pianos.<br>
+        <span class="text-[#9f1239]">We end them.</span>
+      </h1>
+      
+      <p class="max-w-xl mx-auto text-xl text-[#a3a3a3] mb-9">
+        For nearly four decades, Grand Smash has provided dignified, 
+        professional, and theatrical piano termination services to discerning clients.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="showBookingModal()" 
+                class="w-full sm:w-auto group px-9 py-4 bg-[#9f1239] hover:bg-[#e11d48] transition-all text-lg font-semibold rounded-xl flex items-center justify-center gap-x-3">
+          <span>SCHEDULE MY PIANO'S FINAL PERFORMANCE</span>
+          <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition"></i>
+        </button>
+        <button onclick="document.getElementById('virtual-smasher').scrollIntoView({ behavior: 'smooth' })" 
+                class="w-full sm:w-auto px-8 py-4 border border-white/30 hover:bg-white/5 transition text-lg font-medium rounded-xl flex items-center justify-center gap-x-2">
+          <i class="fa-solid fa-play text-sm"></i>
+          <span>Try the Virtual Smasher</span>
+        </button>
+      </div>
+      
+      <div class="mt-8 flex items-center justify-center gap-x-8 text-sm">
+        <div class="flex items-center gap-x-2">
+          <i class="fa-solid fa-check text-[#9f1239]"></i>
+          <span class="text-[#a3a3a3]">4,872 clients served</span>
+        </div>
+        <div class="flex items-center gap-x-2">
+          <i class="fa-solid fa-check text-[#9f1239]"></i>
+          <span class="text-[#a3a3a3]">14,291 pianos destroyed</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Subtle decorative elements -->
+    <div class="absolute top-1/3 left-8 hidden xl:block opacity-30">
+      <i class="fa-solid fa-hammer text-[120px] text-[#9f1239]"></i>
+    </div>
+    <div class="absolute bottom-8 right-8 hidden xl:block opacity-20">
+      <i class="fa-solid fa-gavel text-[90px] rotate-12"></i>
+    </div>
+  </header>
+
+  <!-- TRUST BAR -->
+  <div class="border-y border-white/10 bg-black/40 py-4">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-center text-sm">
+      <div class="flex items-center gap-x-2 text-[#a3a3a3]">
+        <i class="fa-solid fa-shield-halved text-[#9f1239]"></i>
+        <span>Fully Insured &amp; Bonded</span>
+      </div>
+      <div class="flex items-center gap-x-2 text-[#a3a3a3]">
+        <i class="fa-solid fa-leaf text-[#9f1239]"></i>
+        <span>Eco-Friendly Mulch Program</span>
+      </div>
+      <div class="flex items-center gap-x-2 text-[#a3a3a3]">
+        <i class="fa-solid fa-video text-[#9f1239]"></i>
+        <span>Live Stream &amp; Recording Available</span>
+      </div>
+      <div class="flex items-center gap-x-2 text-[#a3a3a3]">
+        <i class="fa-solid fa-trophy text-[#9f1239]"></i>
+        <span>2024 Piano Demolition Award Winner</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="max-w-7xl mx-auto px-6 pt-20 pb-16">
+    <div class="text-center mb-12">
+      <div class="text-[#9f1239] text-sm tracking-[3px] font-semibold mb-3">SIGNATURE EXPERIENCES</div>
+      <h2 class="heading-serif text-5xl tracking-tighter">How would you like<br>your piano to die?</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Package 1 -->
+      <div class="luxury-card package-tier rounded-2xl p-8 flex flex-col">
+        <div class="mb-auto">
+          <div class="flex items-baseline gap-x-2 mb-1">
+            <span class="text-3xl font-semibold">The Minuet</span>
+          </div>
+          <div class="text-[#a3a3a3] mb-6">Gentle. Respectful. Almost tasteful.</div>
+          
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Precision mallet work on selected keys</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Full disassembly &amp; bagging</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>White glove removal from premises</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Personalized Certificate of Demolition</span></li>
+          </ul>
+        </div>
+        <div class="pt-8 border-t border-white/10 mt-8">
+          <div class="text-4xl font-semibold mb-1">$299</div>
+          <div class="text-xs text-[#a3a3a3]">Upright • up to 45 min</div>
+          <button onclick="selectPackage('The Minuet', 299)" 
+                  class="mt-5 w-full py-3 border border-white/30 hover:bg-white/5 rounded-xl text-sm font-medium transition">SELECT THIS PACKAGE</button>
+        </div>
+      </div>
+
+      <!-- Package 2 - Popular -->
+      <div class="luxury-card package-tier popular border-[#9f1239] rounded-2xl p-8 flex flex-col">
+        <div class="mb-auto">
+          <div class="flex items-baseline gap-x-2 mb-1">
+            <span class="text-3xl font-semibold">The Grand Sonata</span>
+          </div>
+          <div class="text-[#a3a3a3] mb-6">Our signature experience. Theatrical. Cathartic.</div>
+          
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Full sledgehammer performance (30–45 min)</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Dramatic musical accompaniment</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Optional 8mm film documentation</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Souvenir splinter jar + framed photo</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Up to 6 guests permitted to observe</span></li>
+          </ul>
+        </div>
+        <div class="pt-8 border-t border-white/10 mt-8">
+          <div class="text-4xl font-semibold mb-1">$799</div>
+          <div class="text-xs text-[#a3a3a3]">Baby Grand or smaller • ~60 min</div>
+          <button onclick="selectPackage('The Grand Sonata', 799)" 
+                  class="mt-5 w-full py-3 bg-[#9f1239] hover:bg-[#e11d48] rounded-xl text-sm font-semibold transition">SELECT THIS PACKAGE</button>
+        </div>
+      </div>
+
+      <!-- Package 3 -->
+      <div class="luxury-card package-tier rounded-2xl p-8 flex flex-col">
+        <div class="mb-auto">
+          <div class="flex items-baseline gap-x-2 mb-1">
+            <span class="text-3xl font-semibold">The Apocalypse</span>
+          </div>
+          <div class="text-[#a3a3a3] mb-6">No survivors. No regrets. Maximum spectacle.</div>
+          
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Complete structural annihilation</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Chainsaw + industrial tools</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Optional controlled pyrotechnics*</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Live-stream to 500 guests + archive</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-[#9f1239] w-4"></i> <span>Branded hard hat &amp; safety goggles</span></li>
+            <li class="flex gap-3 text-xs text-[#a3a3a3] pt-1">*Where local ordinances permit. Ask about our "quiet" variant.</li>
+          </ul>
+        </div>
+        <div class="pt-8 border-t border-white/10 mt-8">
+          <div class="text-4xl font-semibold mb-1">$1,999</div>
+          <div class="text-xs text-[#a3a3a3]">Concert Grand • up to 90 min</div>
+          <button onclick="selectPackage('The Apocalypse', 1999)" 
+                  class="mt-5 w-full py-3 border border-white/30 hover:bg-white/5 rounded-xl text-sm font-medium transition">SELECT THIS PACKAGE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8 text-xs text-[#a3a3a3]">
+      All packages include travel within 150 miles. Additional fees apply beyond. We do not smash digital keyboards. That's just sad.
+    </div>
+  </section>
+
+  <!-- VIRTUAL SMASHER -->
+  <section id="virtual-smasher" class="bg-black py-16 border-y border-white/10">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <div class="text-[#9f1239] text-xs tracking-[2.5px] font-bold mb-2">EXPERIENCE IT YOURSELF</div>
+        <h3 class="heading-serif text-4xl tracking-tight">The Virtual Grand Smasher</h3>
+        <p class="text-[#a3a3a3] mt-2">Click the keys. Feel the release. No actual pianos were harmed in this simulation.</p>
+      </div>
+
+      <!-- Piano -->
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-[#1a140f] rounded-2xl p-6 shadow-inner border border-[#3f2a1f]">
+          <!-- Piano body -->
+          <div class="relative bg-[#111] rounded-xl p-4 pb-8 border-b-[12px] border-[#222]">
+            <!-- Keys container -->
+            <div class="flex relative h-40" id="piano-keys">
+              <!-- White keys -->
+              <div onclick="smashKey(this, 'C4')" class="piano-key white flex-1 rounded-bl-xl flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">C</div>
+              <div onclick="smashKey(this, 'D4')" class="piano-key white flex-1 flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">D</div>
+              <div onclick="smashKey(this, 'E4')" class="piano-key white flex-1 flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">E</div>
+              <div onclick="smashKey(this, 'F4')" class="piano-key white flex-1 flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">F</div>
+              <div onclick="smashKey(this, 'G4')" class="piano-key white flex-1 flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">G</div>
+              <div onclick="smashKey(this, 'A4')" class="piano-key white flex-1 flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">A</div>
+              <div onclick="smashKey(this, 'B4')" class="piano-key white flex-1 flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">B</div>
+              <div onclick="smashKey(this, 'C5')" class="piano-key white flex-1 rounded-br-xl flex items-end justify-center pb-3 text-[10px] font-mono text-[#a38a5f]">C</div>
+              
+              <!-- Black keys (absolute positioned) -->
+              <div onclick="smashKey(this, 'C#4')" class="piano-key black absolute h-24 w-[38px] left-[12.5%] top-0 rounded-b-md flex items-end justify-center pb-2 text-[9px] text-white/70">C♯</div>
+              <div onclick="smashKey(this, 'D#4')" class="piano-key black absolute h-24 w-[38px] left-[25%] top-0 rounded-b-md flex items-end justify-center pb-2 text-[9px] text-white/70">D♯</div>
+              <div onclick="smashKey(this, 'F#4')" class="piano-key black absolute h-24 w-[38px] left-[50%] top-0 rounded-b-md flex items-end justify-center pb-2 text-[9px] text-white/70">F♯</div>
+              <div onclick="smashKey(this, 'G#4')" class="piano-key black absolute h-24 w-[38px] left-[62.5%] top-0 rounded-b-md flex items-end justify-center pb-2 text-[9px] text-white/70">G♯</div>
+              <div onclick="smashKey(this, 'A#4')" class="piano-key black absolute h-24 w-[38px] left-[75%] top-0 rounded-b-md flex items-end justify-center pb-2 text-[9px] text-white/70">A♯</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-4 px-1">
+          <button onclick="smashAllKeys()" 
+                  class="text-sm flex items-center gap-x-2 px-5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">
+            <i class="fa-solid fa-bomb"></i>
+            <span>SMASH EVERYTHING</span>
+          </button>
+          
+          <button onclick="resetPiano()" 
+                  class="text-sm flex items-center gap-x-2 px-5 py-2 rounded-lg hover:bg-white/5 text-[#a3a3a3]">
+            <i class="fa-solid fa-undo"></i>
+            <span>Reset Piano</span>
+          </button>
+          
+          <div class="text-xs text-[#a3a3a3] flex items-center gap-2">
+            <span id="smash-count">0</span> keys destroyed in this session
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROCESS -->
+  <section id="process" class="max-w-6xl mx-auto px-6 pt-20 pb-16">
+    <div class="text-center mb-12">
+      <div class="text-[#9f1239] text-sm tracking-[3px] font-semibold mb-3">OUR METHOD</div>
+      <h2 class="heading-serif text-5xl tracking-tighter">The Grand Smash Process</h2>
+      <p class="text-[#a3a3a3] mt-3 max-w-md mx-auto">Dignified. Methodical. Occasionally filmed in slow motion.</p>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-6">
+      <div class="luxury-card rounded-2xl p-7 text-center">
+        <div class="mx-auto w-12 h-12 flex items-center justify-center bg-[#9f1239]/10 text-[#9f1239] rounded-full mb-5">
+          <span class="font-mono text-xl font-semibold">01</span>
+        </div>
+        <h4 class="font-semibold mb-2">The Confession</h4>
+        <p class="text-sm text-[#a3a3a3]">You tell us what the piano did to deserve this. We listen without judgment (usually).</p>
+      </div>
+      <div class="luxury-card rounded-2xl p-7 text-center">
+        <div class="mx-auto w-12 h-12 flex items-center justify-center bg-[#9f1239]/10 text-[#9f1239] rounded-full mb-5">
+          <span class="font-mono text-xl font-semibold">02</span>
+        </div>
+        <h4 class="font-semibold mb-2">Extraction</h4>
+        <p class="text-sm text-[#a3a3a3]">White-glove removal. We even tip-toe past your neighbors so they don't ask questions.</p>
+      </div>
+      <div class="luxury-card rounded-2xl p-7 text-center">
+        <div class="mx-auto w-12 h-12 flex items-center justify-center bg-[#9f1239]/10 text-[#9f1239] rounded-full mb-5">
+          <span class="font-mono text-xl font-semibold">03</span>
+        </div>
+        <h4 class="font-semibold mb-2">The Performance</h4>
+        <p class="text-sm text-[#a3a3a3]">Our certified smash technicians execute your chosen package with artistry and PPE.</p>
+      </div>
+      <div class="luxury-card rounded-2xl p-7 text-center">
+        <div class="mx-auto w-12 h-12 flex items-center justify-center bg-[#9f1239]/10 text-[#9f1239] rounded-full mb-5">
+          <span class="font-mono text-xl font-semibold">04</span>
+        </div>
+        <h4 class="font-semibold mb-2">The Aftermath</h4>
+        <p class="text-sm text-[#a3a3a3]">All debris removed. We donate usable wood to local artisans and make mulch from the rest.</p>
+      </div>
+      <div class="luxury-card rounded-2xl p-7 text-center">
+        <div class="mx-auto w-12 h-12 flex items-center justify-center bg-[#9f1239]/10 text-[#9f1239] rounded-full mb-5">
+          <span class="font-mono text-xl font-semibold">05</span>
+        </div>
+        <h4 class="font-semibold mb-2">Closure</h4>
+        <p class="text-sm text-[#a3a3a3]">You receive your Certificate of Demolition, splinter jar, and the satisfaction of closure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="max-w-7xl mx-auto px-6 pb-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <div class="text-[#9f1239] text-sm tracking-[3px] font-semibold mb-1">DOCUMENTED LEGACY</div>
+        <h2 class="heading-serif text-4xl tracking-tight">Recent Work</h2>
+      </div>
+      <a href="#" onclick="showBookingModal(); return false;" class="hidden md:inline-flex items-center text-sm text-[#9f1239] hover:text-[#e11d48]">View full archive →</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div onclick="showGalleryModal(0)" class="gallery-card luxury-card rounded-2xl overflow-hidden cursor-pointer">
+        <div class="h-48 bg-[url('https://picsum.photos/id/1015/600/400')] bg-cover bg-center relative">
+          <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70"></div>
+          <div class="absolute bottom-4 left-4 text-sm">
+            <div class="font-medium">Steinway Model D • 2024</div>
+            <div class="text-xs text-white/70">The Apocalypse • Dallas, TX</div>
+          </div>
+        </div>
+        <div class="p-4 text-sm">“My ex-wife’s piano. Best money I ever spent.” — R. Beaumont</div>
+      </div>
+
+      <div onclick="showGalleryModal(1)" class="gallery-card luxury-card rounded-2xl overflow-hidden cursor-pointer">
+        <div class="h-48 bg-[url('https://picsum.photos/id/160/600/400')] bg-cover bg-center relative">
+          <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70"></div>
+          <div class="absolute bottom-4 left-4 text-sm">
+            <div class="font-medium">Baldwin Upright • 2024</div>
+            <div class="text-xs text-white/70">The Grand Sonata • Portland, OR</div>
+          </div>
+        </div>
+        <div class="p-4 text-sm">“Finally quiet enough to hear myself think.” — Dr. L. Chen</div>
+      </div>
+
+      <div onclick="showGalleryModal(2)" class="gallery-card luxury-card rounded-2xl overflow-hidden cursor-pointer">
+        <div class="h-48 bg-[url('https://picsum.photos/id/201/600/400')] bg-cover bg-center relative">
+          <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70"></div>
+          <div class="absolute bottom-4 left-4 text-sm">
+            <div class="font-medium">Yamaha Baby Grand • 2023</div>
+            <div class="text-xs text-white/70">The Apocalypse • Private Event, NYC</div>
+          </div>
+        </div>
+        <div class="p-4 text-sm">“We turned it into a dance floor. Literally.” — The Henderson Wedding</div>
+      </div>
+
+      <div onclick="showGalleryModal(3)" class="gallery-card luxury-card rounded-2xl overflow-hidden cursor-pointer">
+        <div class="h-48 bg-[url('https://picsum.photos/id/29/600/400')] bg-cover bg-center relative">
+          <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70"></div>
+          <div class="absolute bottom-4 left-4 text-sm">
+            <div class="font-medium">Schimmel Concert • 2024</div>
+            <div class="text-xs text-white/70">Corporate Team Building • Chicago</div>
+          </div>
+        </div>
+        <div class="p-4 text-sm">“Our quarterly offsite finally had a purpose.” — Vertex Capital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="bg-black border-y border-white/10 py-16">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <div class="text-[#9f1239] text-xs tracking-[3px] font-bold mb-2">THEY HAD IT COMING</div>
+        <h2 class="heading-serif text-4xl tracking-tight">What our clients say</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="luxury-card p-7 rounded-2xl">
+          <div class="flex mb-4">
+            <i class="fa-solid fa-quote-left text-2xl text-[#9f1239]/40"></i>
+          </div>
+          <p class="text-lg leading-tight mb-5">"They smashed it with such precision I almost felt bad. Then I remembered the time it fell on my foot in 2017."</p>
+          <div>
+            <div class="font-medium">Margaret T.</div>
+            <div class="text-xs text-[#a3a3a3]">Charleston, SC • The Grand Sonata</div>
+          </div>
+        </div>
+
+        <div class="luxury-card p-7 rounded-2xl">
+          <div class="flex mb-4">
+            <i class="fa-solid fa-quote-left text-2xl text-[#9f1239]/40"></i>
+          </div>
+          <p class="text-lg leading-tight mb-5">"My therapist said I needed closure. Grand Smash delivered closure, splinters, and a commemorative video. Worth every penny."</p>
+          <div>
+            <div class="font-medium">David K.</div>
+            <div class="text-xs text-[#a3a3a3]">Seattle, WA • The Apocalypse</div>
+          </div>
+        </div>
+
+        <div class="luxury-card p-7 rounded-2xl">
+          <div class="flex mb-4">
+            <i class="fa-solid fa-quote-left text-2xl text-[#9f1239]/40"></i>
+          </div>
+          <p class="text-lg leading-tight mb-5">"We hired them for our company retreat. Productivity has never been higher. Also our office now smells like cedar."</p>
+          <div>
+            <div class="font-medium">Priya S., CEO</div>
+            <div class="text-xs text-[#a3a3a3]">Austin, TX • Corporate Package</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTANT QUOTE CALCULATOR -->
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <div class="luxury-card rounded-3xl p-9">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center gap-x-2 text-[#9f1239]">
+          <i class="fa-solid fa-calculator"></i>
+          <span class="uppercase tracking-[2.5px] text-xs font-bold">Instant Destruction Estimator</span>
+        </div>
+        <h3 class="heading-serif text-3xl tracking-tight mt-2">Calculate your piano's fate</h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-x-6 gap-y-7">
+        <div>
+          <label class="text-xs text-[#a3a3a3] block mb-1.5 font-medium tracking-wider">PIANO TYPE</label>
+          <select id="piano-type" onchange="calculateQuote()" class="w-full bg-[#0a0a0a] border border-white/20 rounded-xl px-4 py-3 text-sm">
+            <option value="299">Upright Piano — $299 base</option>
+            <option value="599">Baby Grand — $599 base</option>
+            <option value="899">Full Concert Grand — $899 base</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs text-[#a3a3a3] block mb-1.5 font-medium tracking-wider">DESTRUCTION LEVEL</label>
+          <select id="destruction-level" onchange="calculateQuote()" class="w-full bg-[#0a0a0a] border border-white/20 rounded-xl px-4 py-3 text-sm">
+            <option value="1">The Minuet (×1.0)</option>
+            <option value="1.8" selected>The Grand Sonata (×1.8)</option>
+            <option value="3.2">The Apocalypse (×3.2)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs text-[#a3a3a3] block mb-1.5 font-medium tracking-wider">ADD-ONS</label>
+          <div class="space-y-2 text-sm">
+            <label class="flex items-center gap-x-2.5 cursor-pointer">
+              <input type="checkbox" id="addon-fire" onchange="calculateQuote()" class="accent-[#9f1239]"> 
+              <span>Small controlled fire element <span class="text-xs text-[#a3a3a3]">(+$175)</span></span>
+            </label>
+            <label class="flex items-center gap-x-2.5 cursor-pointer">
+              <input type="checkbox" id="addon-livestream" onchange="calculateQuote()" class="accent-[#9f1239]"> 
+              <span>Professional live stream <span class="text-xs text-[#a3a3a3]">(+$225)</span></span>
+            </label>
+            <label class="flex items-center gap-x-2.5 cursor-pointer">
+              <input type="checkbox" id="addon-spectators" onchange="calculateQuote()" class="accent-[#9f1239]"> 
+              <span>Additional spectator tickets <span class="text-xs text-[#a3a3a3]">(+$65)</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-black/40 rounded-2xl p-6 flex flex-col">
+          <div class="text-xs text-[#a3a3a3] tracking-wider">ESTIMATED TOTAL</div>
+          <div id="quote-total" class="text-6xl font-semibold tabular-nums mt-1 mb-1 text-white">$1,438</div>
+          <div class="text-xs text-[#a3a3a3]">Travel included within 150mi • Taxes extra</div>
+          <button onclick="selectFromQuote()" 
+                  class="mt-auto w-full py-3 text-sm font-semibold bg-[#9f1239] hover:bg-[#e11d48] transition rounded-xl">BOOK THIS CONFIGURATION</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-3xl mx-auto px-6 pb-20">
+    <div class="text-center mb-8">
+      <div class="text-[#9f1239] text-sm tracking-[3px] font-semibold mb-2">COMMON QUESTIONS</div>
+      <h2 class="heading-serif text-4xl tracking-tight">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="luxury-card rounded-2xl px-7 py-5">
+        <div onclick="toggleFaq(this)" class="faq-question flex justify-between items-center">
+          <div class="font-medium">Is piano smashing legal?</div>
+          <i class="fa-solid fa-chevron-down transition"></i>
+        </div>
+        <div class="hidden text-sm text-[#a3a3a3] pt-3">Yes, in all 50 states, provided you own the piano and are not violating local noise ordinances. We carry the proper permits and will handle any necessary municipal paperwork. We do not smash other people's pianos without written consent (and sometimes a small bribe).</div>
+      </div>
+
+      <div class="luxury-card rounded-2xl px-7 py-5">
+        <div onclick="toggleFaq(this)" class="faq-question flex justify-between items-center">
+          <div class="font-medium">What if my neighbors complain?</div>
+          <i class="fa-solid fa-chevron-down transition"></i>
+        </div>
+        <div class="hidden text-sm text-[#a3a3a3] pt-3">Our crews are trained in "stealth mode" for sensitive residential jobs. We also offer our popular "Quiet Apocalypse" package that uses rubber mallets and strongly worded disappointment.</div>
+      </div>
+
+      <div class="luxury-card rounded-2xl px-7 py-5">
+        <div onclick="toggleFaq(this)" class="faq-question flex justify-between items-center">
+          <div class="font-medium">Do you accept digital keyboards?</div>
+          <i class="fa-solid fa-chevron-down transition"></i>
+        </div>
+        <div class="hidden text-sm text-[#a3a3a3] pt-3">We do not. Smashing a Casio is simply not the same experience. We recommend donating it to a school or dropping it from a modest height yourself. We will, however, smash the stand if it is wooden.</div>
+      </div>
+
+      <div class="luxury-card rounded-2xl px-7 py-5">
+        <div onclick="toggleFaq(this)" class="faq-question flex justify-between items-center">
+          <div class="font-medium">Can I keep some of the pieces?</div>
+          <i class="fa-solid fa-chevron-down transition"></i>
+        </div>
+        <div class="hidden text-sm text-[#a3a3a3] pt-3">Absolutely. Most clients take home the keys, pedals, or a particularly dramatic splinter. We offer custom shadowbox framing for an additional $145.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="border-t border-white/10 bg-black py-16">
+    <div class="max-w-xl mx-auto text-center px-6">
+      <h2 class="heading-serif text-4xl tracking-tighter mb-4">Ready to give your piano<br>the ending it deserves?</h2>
+      <p class="text-[#a3a3a3] mb-8">Book now. Your future self (and your downstairs neighbors) will thank you.</p>
+      
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="showBookingModal()" 
+                class="px-10 py-4 bg-[#9f1239] text-lg font-semibold rounded-2xl hover:bg-[#e11d48] transition flex-1 sm:flex-none">BOOK MY SMASH TODAY</button>
+        <button onclick="showQuoteCalculator()" 
+                class="px-8 py-4 border border-white/30 text-lg font-medium rounded-2xl hover:bg-white/5 transition">GET AN INSTANT QUOTE</button>
+      </div>
+      <div class="mt-5 text-xs text-[#a3a3a3]">Next available slots: <span class="text-white">Tomorrow in Denver</span> • <span class="text-white">Thursday in Atlanta</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-9 text-xs text-[#a3a3a3]">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-y-4">
+      <div>© 1987–2026 Grand Smash Piano Demolition, LLC. All rights reserved. All pianos destroyed with dignity.</div>
+      <div class="flex items-center gap-x-5">
+        <a href="#" class="hover:text-white">Privacy (We Tell No One)</a>
+        <a href="#" class="hover:text-white">Legal</a>
+        <a href="#" class="hover:text-white">Careers (We are always hiring)</a>
+        <a href="#" class="hover:text-white">The Mulch Program</a>
+      </div>
+      <div class="font-mono text-[10px]">NOT A REAL COMPANY. PLEASE DO NOT SMASH YOUR PIANO.</div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" onclick="if (event.target.id === 'booking-modal') hideBookingModal()" class="hidden fixed inset-0 bg-black/90 z-[70] flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="modal luxury-card w-full max-w-lg rounded-3xl p-8">
+      <div class="flex justify-between items-start mb-5">
+        <div>
+          <div class="text-[#9f1239] text-xs tracking-[2px] font-bold">FINAL PERFORMANCE BOOKING</div>
+          <div class="text-3xl heading-serif tracking-tight">Book Your Smash</div>
+        </div>
+        <button onclick="hideBookingModal()" class="text-2xl text-[#a3a3a3] hover:text-white">×</button>
+      </div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2 md:col-span-1">
+            <label class="text-xs font-medium text-[#a3a3a3] block mb-1">FULL NAME</label>
+            <input required type="text" id="client-name" value="Alex Rivera" class="w-full bg-[#0a0a0a] border border-white/20 focus:border-[#9f1239] rounded-xl px-4 py-2.5 text-sm">
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <label class="text-xs font-medium text-[#a3a3a3] block mb-1">EMAIL</label>
+            <input required type="email" id="client-email" value="alex.rivera@email.com" class="w-full bg-[#0a0a0a] border border-white/20 focus:border-[#9f1239] rounded-xl px-4 py-2.5 text-sm">
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="text-xs font-medium text-[#a3a3a3] block mb-1">PIANO DESCRIPTION</label>
+          <input required type="text" id="piano-desc" value="1987 Baldwin upright, slightly out of tune, lots of emotional baggage" 
+                 class="w-full bg-[#0a0a0a] border border-white/20 focus:border-[#9f1239] rounded-xl px-4 py-2.5 text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <label class="text-xs font-medium text-[#a3a3a3] block mb-1">PREFERRED DATE</label>
+            <input required type="date" id="smash-date" value="2026-02-18" class="w-full bg-[#0a0a0a] border border-white/20 focus:border-[#9f1239] rounded-xl px-4 py-2.5 text-sm">
+          </div>
+          <div>
+            <label class="text-xs font-medium text-[#a3a3a3] block mb-1">PACKAGE</label>
+            <select id="package-select" class="w-full bg-[#0a0a0a] border border-white/20 focus:border-[#9f1239] rounded-xl px-4 py-2.5 text-sm">
+              <option value="The Minuet • $299">The Minuet • $299</option>
+              <option value="The Grand Sonata • $799" selected>The Grand Sonata • $799</option>
+              <option value="The Apocalypse • $1,999">The Apocalypse • $1,999</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="text-xs font-medium text-[#a3a3a3] block mb-1">ANY SPECIAL INSTRUCTIONS?</label>
+          <textarea id="special-instructions" rows="2" class="w-full resize-y bg-[#0a0a0a] border border-white/20 focus:border-[#9f1239] rounded-xl px-4 py-2.5 text-sm" placeholder="Please play 'Clair de Lune' first. Also, my cat likes to watch."></textarea>
+        </div>
+
+        <div class="mt-6 flex gap-3">
+          <button type="button" onclick="hideBookingModal()" 
+                  class="flex-1 py-3.5 text-sm rounded-xl border border-white/30 hover:bg-white/5 font-medium">CANCEL</button>
+          <button type="submit" 
+                  class="flex-1 py-3.5 bg-[#9f1239] hover:bg-[#e11d48] text-sm font-semibold rounded-xl transition">CONFIRM BOOKING &amp; PAY DEPOSIT</button>
+        </div>
+        <div class="text-center text-[10px] text-[#a3a3a3] mt-3">A 30% deposit is required. The rest is due after the final note is played.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE / SUCCESS MODAL -->
+  <div id="success-modal" onclick="if (event.target.id === 'success-modal') hideSuccessModal()" class="hidden fixed inset-0 bg-black/95 z-[80] flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="modal w-full max-w-md">
+      <!-- Certificate -->
+      <div class="destruction-certificate rounded-2xl p-9 text-center shadow-2xl">
+        <div class="uppercase tracking-[4px] text-xs mb-1 text-[#9f1239]">OFFICIAL DOCUMENT</div>
+        <div class="heading-serif text-[#1f2937] text-4xl tracking-[-1.5px] mb-1">CERTIFICATE</div>
+        <div class="text-[#9f1239] tracking-[3.5px] text-sm font-bold mb-6">OF PIANO DEMOLITION</div>
+        
+        <div class="border-y border-[#9f1239]/20 py-5 mb-5">
+          <div class="text-[#1f2937] text-sm">THIS CERTIFIES THAT THE PIANO BELONGING TO</div>
+          <div id="cert-name" class="font-semibold text-2xl text-[#1f2937] my-1">Alex Rivera</div>
+          <div class="text-sm text-[#4b5563]">WAS PROFESSIONALLY AND IRREVOCABLY DESTROYED ON</div>
+          <div id="cert-date" class="font-mono text-[#1f2937] mt-1">FEBRUARY 18, 2026</div>
+        </div>
+
+        <div class="text-[13px] text-[#4b5563] mb-4">PACKAGE EXECUTED: <span id="cert-package" class="font-semibold text-[#1f2937]">THE GRAND SONATA</span></div>
+        
+        <div class="flex justify-center gap-3 mb-2">
+          <div class="px-4 py-1 bg-[#1f2937] text-white text-xs tracking-wider rounded">WITNESSED</div>
+          <div class="px-4 py-1 bg-[#1f2937] text-white text-xs tracking-wider rounded">DOCUMENTED</div>
+        </div>
+        
+        <div class="font-mono text-xs text-[#9f1239] mt-4">BOOKING #GS-48291-A • GRAND SMASH LLC</div>
+      </div>
+
+      <div class="text-center mt-6">
+        <button onclick="hideSuccessModal(); showConfetti()" 
+                class="text-sm px-8 py-2.5 rounded-xl bg-white text-[#1f2937] font-semibold">I FEEL BETTER ALREADY</button>
+        <div class="text-[10px] mt-3 text-white/50">A physical copy has been mailed. (Not really. This is a parody.)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div id="gallery-modal" onclick="hideGalleryModal()" class="hidden fixed inset-0 bg-black/95 z-[80] flex items-center justify-center p-6">
+    <div onclick="event.stopImmediatePropagation()" class="max-w-3xl w-full">
+      <div id="gallery-modal-content" class="luxury-card rounded-3xl overflow-hidden"></div>
+      <div class="text-center mt-3 text-xs text-white/40">Click anywhere to close</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind script run
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#9f1239');
+    }
+    
+    // Live stats counter
+    function animateStats() {
+      const counters = document.querySelectorAll('.stat-number');
+      counters.forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        let count = 0;
+        const duration = 1400;
+        const increment = Math.ceil(target / (duration / 16));
+        
+        const timer = setInterval(() => {
+          count += increment;
+          if (count >= target) {
+            counter.textContent = target.toLocaleString();
+            clearInterval(timer);
+          } else {
+            counter.textContent = count.toLocaleString();
+          }
+        }, 16);
+      });
+    }
+
+    // VIRTUAL PIANO
+    let smashCount = 0;
+    let audioCtx;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSmashSound(note) {
+      if (!audioCtx) initAudio();
+      
+      const now = audioCtx.currentTime;
+      
+      // Low thump (piano body)
+      const thump = audioCtx.createOscillator();
+      const thumpGain = audioCtx.createGain();
+      const thumpFilter = audioCtx.createBiquadFilter();
+      
+      thump.type = 'sine';
+      thump.frequency.value = 58;
+      thumpFilter.type = 'lowpass';
+      thumpFilter.frequency.value = 180;
+      
+      thumpGain.gain.value = 0.9;
+      thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+      
+      thump.connect(thumpFilter);
+      thumpFilter.connect(thumpGain);
+      thumpGain.connect(audioCtx.destination);
+      thump.start(now);
+      thump.stop(now + 1.1);
+      
+      // Sharp crack
+      const crack = audioCtx.createOscillator();
+      const crackGain = audioCtx.createGain();
+      const noise = audioCtx.createBufferSource();
+      
+      const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.4, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      noise.buffer = buffer;
+      
+      const noiseFilter = audioCtx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.value = 850 + (Math.random() * 400);
+      noiseFilter.Q.value = 2.2;
+      
+      crackGain.gain.value = 0.55;
+      crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      
+      noise.connect(noiseFilter);
+      noiseFilter.connect(crackGain);
+      crackGain.connect(audioCtx.destination);
+      noise.start(now);
+      noise.stop(now + 0.6);
+    }
+
+    function createSplinters(element) {
+      const rect = element.getBoundingClientRect();
+      const container = document.getElementById('piano-keys');
+      
+      for (let i = 0; i < 7; i++) {
+        const splinter = document.createElement('div');
+        splinter.className = 'splinter';
+        splinter.style.left = (Math.random() * rect.width) + 'px';
+        splinter.style.top = (Math.random() * 30 + 40) + 'px';
+        
+        const tx = (Math.random() * 120 - 60) + 'px';
+        const ty = (Math.random() * -110 - 40) + 'px';
+        const rot = (Math.random() * 90 - 30) + 'deg';
+        
+        splinter.style.setProperty('--tx', tx);
+        splinter.style.setProperty('--ty', ty);
+        splinter.style.setProperty('--rot', rot);
+        
+        container.appendChild(splinter);
+        
+        setTimeout(() => splinter.remove(), 700);
+      }
+    }
+
+    function smashKey(el, note) {
+      if (el.classList.contains('smashed')) return;
+      
+      el.classList.add('smashed');
+      smashCount++;
+      document.getElementById('smash-count').textContent = smashCount;
+      
+      playSmashSound(note);
+      createSplinters(el);
+      
+      // small visual burst particles
+      for (let i = 0; i < 4; i++) {
+        const p = document.createElement('div');
+        p.className = 'smash-particle';
+        p.textContent = ['💥','✧','🪵'][Math.floor(Math.random()*3)];
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.top = (30 + Math.random() * 40) + '%';
+        p.style.color = '#78350f';
+        el.appendChild(p);
+        setTimeout(() => p.remove(), 650);
+      }
+    }
+
+    function smashAllKeys() {
+      const keys = document.querySelectorAll('#piano-keys .piano-key');
+      let delay = 0;
+      
+      keys.forEach((key, i) => {
+        setTimeout(() => {
+          if (!key.classList.contains('smashed')) {
+            key.classList.add('smashed');
+            smashCount++;
+            document.getElementById('smash-count').textContent = smashCount;
+            playSmashSound('C4');
+            createSplinters(key);
+          }
+        }, delay);
+        delay += 55;
+      });
+    }
+
+    function resetPiano() {
+      const keys = document.querySelectorAll('#piano-keys .piano-key');
+      keys.forEach(k => {
+        k.classList.remove('smashed');
+        // remove any lingering particles
+        k.querySelectorAll('.smash-particle').forEach(p => p.remove());
+      });
+      smashCount = 0;
+      document.getElementById('smash-count').textContent = '0';
+    }
+
+    // QUOTE CALCULATOR
+    function calculateQuote() {
+      const base = parseInt(document.getElementById('piano-type').value);
+      const multiplier = parseFloat(document.getElementById('destruction-level').value);
+      
+      let total = Math.round(base * multiplier);
+      
+      if (document.getElementById('addon-fire').checked) total += 175;
+      if (document.getElementById('addon-livestream').checked) total += 225;
+      if (document.getElementById('addon-spectators').checked) total += 65;
+      
+      document.getElementById('quote-total').textContent = '$' + total.toLocaleString();
+    }
+
+    function selectFromQuote() {
+      const totalText = document.getElementById('quote-total').textContent;
+      const pianoType = document.getElementById('piano-type').selectedOptions[0].text.split('—')[0].trim();
+      const levelEl = document.getElementById('destruction-level');
+      const levelText = levelEl.selectedOptions[0].text.split('(')[0].trim();
+      
+      // Close quote tool if open (simple)
+      const quoteCard = document.querySelector('#quote-total').closest('.luxury-card');
+      if (quoteCard) quoteCard.style.display = 'none';
+      
+      // Pre-fill booking
+      showBookingModal();
+      
+      // set package based on level
+      const packageSelect = document.getElementById('package-select');
+      if (levelText.includes('Apocalypse')) {
+        packageSelect.value = 'The Apocalypse • $1,999';
+      } else if (levelText.includes('Sonata')) {
+        packageSelect.value = 'The Grand Sonata • $799';
+      } else {
+        packageSelect.value = 'The Minuet • $299';
+      }
+      
+      // restore the quote card after short delay
+      setTimeout(() => {
+        if (quoteCard) quoteCard.style.display = '';
+      }, 1200);
+    }
+
+    function showQuoteCalculator() {
+      const section = document.getElementById('quote-total').closest('section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      
+      // flash effect
+      setTimeout(() => {
+        section.style.transition = 'box-shadow 0.4s ease';
+        section.style.boxShadow = '0 0 0 4px rgba(159, 18, 57, 0.2)';
+        setTimeout(() => {
+          section.style.boxShadow = '';
+        }, 900);
+      }, 650);
+    }
+
+    // BOOKING FLOW
+    function showBookingModal() {
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-modal').classList.add('flex');
+    }
+    
+    function hideBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('client-name').value;
+      const pkg = document.getElementById('package-select').value;
+      const dateVal = document.getElementById('smash-date').value;
+      
+      // Hide booking
+      hideBookingModal();
+      
+      // Populate certificate
+      document.getElementById('cert-name').textContent = name;
+      document.getElementById('cert-package').textContent = pkg.split('•')[0].trim();
+      
+      // Format nice date
+      const d = new Date(dateVal);
+      const formatted = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
+      document.getElementById('cert-date').textContent = formatted;
+      
+      // Show success
+      document.getElementById('success-modal').classList.remove('hidden');
+      document.getElementById('success-modal').classList.add('flex');
+      
+      // Confetti burst after a moment
+      setTimeout(showConfetti, 850);
+    }
+
+    function hideSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+
+    // Confetti
+    function showConfetti() {
+      const colors = ['#9f1239', '#b45309', '#f5f5f5', '#e11d48'];
+      const container = document.body;
+      
+      for (let i = 0; i < 85; i++) {
+        const piece = document.createElement('div');
+        piece.style.position = 'fixed';
+        piece.style.zIndex = '9999';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-10px';
+        piece.style.width = (4 + Math.random() * 6) + 'px';
+        piece.style.height = piece.style.width;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.opacity = Math.random() + 0.4;
+        piece.style.borderRadius = Math.random() > 0.6 ? '50%' : '2px';
+        piece.style.pointerEvents = 'none';
+        
+        container.appendChild(piece);
+        
+        const duration = 1600 + Math.random() * 1700;
+        const xDrift = (Math.random() * 180 - 80) + 'px';
+        
+        piece.animate([
+          { transform: 'translateY(0) rotate(0deg)', opacity: piece.style.opacity },
+          { transform: `translateY(${window.innerHeight + 80}px) translateX(${xDrift}) rotate(${Math.random()*380 - 120}deg)`, opacity: 0 }
+        ], {
+          duration: duration,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        }).onfinish = () => piece.remove();
+      }
+    }
+
+    // GALLERY MODALS
+    const galleryItems = [
+      {
+        title: "Steinway Model D — Dallas, TX",
+        subtitle: "The Apocalypse Package • February 2024",
+        desc: "This 9-foot concert grand had apparently insulted the client's entire bloodline. Our team deployed the full industrial protocol. The resulting mulch was donated to three local community gardens where tomatoes reportedly grew exceptionally flavorful that season.",
+        quote: "“Best $2,100 I’ve ever spent. My therapist agrees.” — R. Beaumont"
+      },
+      {
+        title: "Baldwin Upright — Portland, OR",
+        subtitle: "The Grand Sonata • October 2024",
+        desc: "A classic upright that had been out of tune since the Obama administration. The client requested a slow, respectful performance. We brought a string quartet to accompany the first 12 minutes before the hammers came out.",
+        quote: "“Finally quiet enough to hear myself think. Also my plants are thriving.” — Dr. L. Chen"
+      },
+      {
+        title: "Yamaha Baby Grand — New York, NY",
+        subtitle: "The Apocalypse (Private Event) • November 2023",
+        desc: "Commissioned for a very exclusive wedding reception. Guests were invited to participate after the couple took the first ceremonial swings. The dance floor was cleared and the remains became part of the decor.",
+        quote: "“We turned it into a dance floor. Literally.” — The Henderson Wedding"
+      },
+      {
+        title: "Schimmel Concert Grand — Chicago, IL",
+        subtitle: "Corporate Team Building • August 2024",
+        desc: "Vertex Capital brought 38 employees to our Chicago facility. After a catered lunch and safety briefing, the entire sales team participated in the destruction. Morale and Q3 numbers both improved dramatically.",
+        quote: "“Our quarterly offsite finally had a purpose.” — Vertex Capital"
+      }
+    ];
+
+    function showGalleryModal(index) {
+      const item = galleryItems[index];
+      const content = document.getElementById('gallery-modal-content');
+      
+      content.innerHTML = `
+        <div class="aspect-video bg-cover bg-center" style="background-image: url('https://picsum.photos/id/${[1015,160,201,29][index]}/1200/630')"></div>
+        <div class="p-8">
+          <div class="uppercase text-xs tracking-[2px] text-[#9f1239] font-bold">${item.subtitle}</div>
+          <div class="heading-serif text-[#f5f5f5] text-3xl tracking-tight mt-1 mb-3">${item.title}</div>
+          <p class="text-[#a3a3a3] leading-relaxed">${item.desc}</p>
+          <div class="mt-6 pt-5 border-t border-white/10 italic text-[#a3a3a3]">${item.quote}</div>
+        </div>
+      `;
+      
+      document.getElementById('gallery-modal').classList.remove('hidden');
+      document.getElementById('gallery-modal').classList.add('flex');
+    }
+
+    function hideGalleryModal() {
+      const m = document.getElementById('gallery-modal');
+      m.classList.remove('flex');
+      m.classList.add('hidden');
+    }
+
+    // FAQ accordion
+    function toggleFaq(element) {
+      const answer = element.nextElementSibling;
+      const icon = element.querySelector('i');
+      
+      if (answer.classList.contains('hidden')) {
+        answer.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        answer.classList.add('hidden');
+        icon.style.transform = '';
+      }
+    }
+
+    // Package quick select helper
+    function selectPackage(packageName, price) {
+      showBookingModal();
+      
+      const select = document.getElementById('package-select');
+      const options = select.options;
+      
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].text.includes(packageName)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    // Keyboard support for piano
+    function setupPianoKeyboard() {
+      const keyMap = {
+        'a': 0, 's': 1, 'd': 2, 'f': 3, 'g': 4, 'h': 5, 'j': 6, 'k': 7,
+        'w': 8, 'e': 9, 't': 10, 'y': 11, 'u': 12
+      };
+      
+      const keys = document.querySelectorAll('#piano-keys .piano-key');
+      
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+        
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined && keys[idx]) {
+          e.preventDefault();
+          smashKey(keys[idx], 'C4');
+        }
+        
+        if (e.key.toLowerCase() === 'r') {
+          resetPiano();
+        }
+      });
+      
+      // Add subtle tooltip on piano
+      const pianoContainer = document.getElementById('piano-keys');
+      pianoContainer.title = 'Click keys or press A-K and W/E/T/Y/U on your keyboard. R to reset.';
+    }
+
+    // Initialize quote calculator defaults
+    function initQuoteCalculator() {
+      // Set initial value
+      setTimeout(() => {
+        const totalEl = document.getElementById('quote-total');
+        if (totalEl) totalEl.textContent = '$1,438';
+        
+        // Bind all inputs
+        ['piano-type', 'destruction-level', 'addon-fire', 'addon-livestream', 'addon-spectators'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('change', calculateQuote);
+        });
+      }, 120);
+    }
+
+    // Fake live ticker for authenticity
+    function initLiveTicker() {
+      // Inject a subtle live element in hero or nav if desired
+      // For now just bump the hero stat once
+      setTimeout(() => {
+        const statEls = document.querySelectorAll('.text-\\[\\#a3a3a3\\]');
+        // harmless, already static numbers are fine
+      }, 4000);
+    }
+
+    // Main init
+    function initializeSite() {
+      initTailwind();
+      initQuoteCalculator();
+      setupPianoKeyboard();
+      initLiveTicker();
+      
+      // Random small boost to smash count for fun
+      setTimeout(() => {
+        const countEl = document.getElementById('smash-count');
+        if (countEl && countEl.textContent === '0') {
+          // leave at 0 — user interaction matters
+        }
+      }, 800);
+      
+      // Bonus: allow pressing "?" to show quote calculator anywhere
+      document.addEventListener('keypress', function(e) {
+        if (e.key === '?') {
+          e.preventDefault();
+          showQuoteCalculator();
+        }
+      });
+      
+      // Easter egg: type "smash" anywhere to trigger full piano destruction
+      let typed = '';
+      document.addEventListener('keydown', function(e) {
+        typed += e.key.toLowerCase();
+        if (typed.length > 8) typed = typed.slice(-8);
+        if (typed.includes('smash')) {
+          const piano = document.getElementById('piano-keys');
+          if (piano && piano.getBoundingClientRect().top < window.innerHeight) {
+            smashAllKeys();
+          }
+          typed = '';
+        }
+      });
+      
+      // Preload a nice initial quote total
+      console.log('%c[Grand Smash] Parody website ready. Remember: this is not real. Do not smash real pianos.', 'color:#444');
+    }
+    
+    // Boot it up
+    window.onload = initializeSite;
+  </script>
+</body>
+</html>
